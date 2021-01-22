@@ -7,10 +7,9 @@ Authors@R:
            role = c("aut", "cre"),
            email = "jcasey10@unl.edu",
            comment = c(ORCID = "https://orcid.org/0000-0003-2212-906X"))
-Description: This package provides easy connection to the databases on the NU
-    Data Warehouse at warehouse.nebraska.edu.  It provides a generic call object
-    as well as named function calls for tables on the Warehouse databases.
-    to get select queries for 
+Description: Provides easy connection to the databases on the NU Data Warehouse
+    at warehouse.nebraska.edu.  It provides a generic call object as well as
+    named function calls for tables on the Warehouse databases.
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
