@@ -5,7 +5,6 @@
 #' @return tbl_sql
 #' @export
 #'
-#'
 amis_base_enrollment_query <- function(connection) {
-  table_query(connection, 'amis_base_enrollment')
+  nu_table_query(connection, 'amis_base_enrollment')
 }

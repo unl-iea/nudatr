@@ -2,8 +2,8 @@
 
 export(amis_base_enrollment_query)
 export(close_nu_connection)
+export(nu_table_query)
 export(nu_warehouse_connection)
-export(table_query)
 importFrom(dplyr,filter)
 importFrom(dplyr,inner_join)
 importFrom(dplyr,rename_all)
