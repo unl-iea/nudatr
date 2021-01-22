@@ -2,6 +2,7 @@
 
 export(close_nu_connection)
 export(nu_warehouse_connection)
+export(table_query)
 importFrom(dplyr,filter)
 importFrom(dplyr,inner_join)
 importFrom(dplyr,rename_all)
