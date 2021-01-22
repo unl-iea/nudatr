@@ -1,5 +1,5 @@
 Package: nudatr
-Title: What the Package Does (One Line, Title Case)
+Title: Package to Provide Connection and Data Objects for NU Data Warehouse
 Version: 0.0.0.9000
 Authors@R: 
     person(given = "Jason",
@@ -7,7 +7,10 @@ Authors@R:
            role = c("aut", "cre"),
            email = "jcasey10@unl.edu",
            comment = c(ORCID = "https://orcid.org/0000-0003-2212-906X"))
-Description: What the package does (one paragraph).
+Description: This package provides easy connection to the databases on the NU
+    Data Warehouse at warehouse.nebraska.edu.  It provides a generic call object
+    as well as named function calls for tables on the Warehouse databases.
+    to get select queries for 
 License: MIT + file LICENSE
 Encoding: UTF-8
 LazyData: true
@@ -20,4 +23,7 @@ Imports:
     DBI,
     keyring,
     rlang,
-    odbc
+    odbc,
+    dplyr,
+    magrittr,
+    dbplyr
