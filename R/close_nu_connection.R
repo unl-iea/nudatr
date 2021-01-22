@@ -8,7 +8,6 @@
 #' @export
 #'
 close_nu_connection <- function(connection) {
-  # open a connection to the warehouse as dsn name.
-  # May require a driver specification on some systems.
+  # close an open connection
   DBI::dbDisconnect(connection)
 }
