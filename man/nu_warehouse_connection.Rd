@@ -17,5 +17,5 @@ Create a connection to the NU Data Warehouse at warehouse.nebraska.edu.  Default
 ODBC dsn named nulook, but can accept a custom DSN name.
 }
 \examples{
-aaude_warehouse_connection("nulook")
+nu_warehouse_connection("nulook")
 }
