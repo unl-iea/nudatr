@@ -12,7 +12,7 @@
 #' nu_warehouse_connection("nulook")
 nu_warehouse_connection <- function(dsn_name = 'nulook') {
   # open a connection to the warehouse as dsn name.
-  # May require a driver specification on some systems.
+  # May require a driver specification on some systems. (The SQL Server driver for your system will be available in the ODBC panel)
   DBI::dbConnect(
     odbc::odbc(),
     dsn_name,
