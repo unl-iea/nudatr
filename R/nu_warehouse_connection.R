@@ -15,7 +15,6 @@ nu_warehouse_connection <- function(dsn_name = 'nulook') {
   # May require a driver specification on some systems.
   DBI::dbConnect(
     odbc::odbc(),
-    # Driver = "Oracle 18 ODBC driver",
     dsn_name,
     UID = keyring::key_get("nu_warehouse_id"),
     PWD = keyring::key_get("nu_warehouse_secret"))
