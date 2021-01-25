@@ -1,0 +1,79 @@
+---
+output: github_document
+---
+
+<!-- README.md is generated from README.Rmd. Please edit that file -->
+
+```{r, include = FALSE}
+knitr::opts_chunk$set(
+  collapse = TRUE,
+  comment = "#>",
+  fig.path = "man/figures/README-",
+  out.width = "100%"
+)
+```
+
+# nudatr
+
+<!-- badges: start -->
+<!-- badges: end -->
+
+The nudatr package provides ready-to-use connection and table objects for ease in using resources on the NU Data Warehouse (warehouse.nebraska.edu).  It generates query objects, as opposed to actual data.  You must connect to the specific database, and then you can generate queries to call *on demand* to pull the needed data.  Below are several examples of  typical usage.
+
+## Installation
+
+You can install the released version of nudatr from [CRAN](https://CRAN.R-project.org) with:
+
+``` r
+install.packages("nudatr")
+```
+## Set up Credentials
+
+Before use, you must set up warehouse credentials using the keyring package.  The key_set_id and key_set_secret functions are provided to help with this process.  The provided functions add tokens named **nu_warehouse_id** (username) and **nu_warehouse_secret** (password) to your operating system's credential store.  Note that you can provide your own connection objects via DBI if you prefer not to store credentials in this manner.
+
+
+## Get a Generic Query Object
+
+You can use **nudatr** to create a connection to the NU Data Warehouse and create a query object for a given table or view:
+
+```{r example}
+library(magrittr)
+library(dplyr, warn.conflicts = FALSE)
+library(nudatr)
+
+# create connection
+db <- nu_warehouse_connection('nulook')
+
+# create query for a specific table
+qry <- nu_table_query(db, 'amis_base_enrollment')
+
+# inspect the query
+qry %>% show_query()
+
+# add filtering and selection and pull ten rows
+qry %>%
+  filter(term == '20191',
+         career_id == 'U',
+         admin_campus == 'UNL') %>%
+  select(college_name, major_1, first_time_freshman_flag) %>%
+  head(10)
+```
+
+## Get Data from a Specific Table
+
+You can also pull data from a specific table.
+
+```{r}
+amis_base_enrollment_query(db) %>%
+  filter(term == '20211',
+         career_id == 'U',
+         admin_campus == 'UNL') %>%
+  count(major_1) %>%
+  head(10)
+```
+
+## Remember to Disconnect!
+
+```{r}
+close_nu_connection(db)
+```
