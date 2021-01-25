@@ -26,3 +26,5 @@ Imports:
     dplyr,
     magrittr,
     dbplyr
+URL: https://github.com/jasonpcasey/nudatr
+BugReports: https://github.com/jasonpcasey/nudatr/issues
