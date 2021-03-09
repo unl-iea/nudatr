@@ -25,7 +25,7 @@ The nudatr package provides ready-to-use connection and table objects for ease i
 You can install the released version of nudatr from [CRAN](https://CRAN.R-project.org) with:
 
 ``` r
-install.packages("nudatr")
+devtools::install_github(repo = 'unl-iea/nudatr', auth_token = '{your auth token here}')
 ```
 ## Set up Credentials
 

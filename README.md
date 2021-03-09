@@ -19,7 +19,7 @@ You can install the released version of nudatr from
 [CRAN](https://CRAN.R-project.org) with:
 
 ``` r
-install.packages("nudatr")
+devtools::install_github(repo = 'unl-iea/nudatr', auth_token = '{your auth token here}')
 ```
 
 ## Set up Credentials
@@ -92,16 +92,16 @@ amis_base_enrollment_query(db) %>%
 #> # Database: Microsoft SQL Server 14.00.3370[46902740@ITS-DW1/nulook]
 #>    major_1          n
 #>    <chr>        <int>
-#>  1 "FORS      "   157
-#>  2 "COMM      "   127
-#>  3 "WATR      "    11
-#>  4 "TPER      "     2
-#>  5 "CIVEBCE   "   177
-#>  6 "AENVR     "    30
-#>  7 "AESC      "    35
-#>  8 "CERT      "     1
-#>  9 "JOUR      "   173
-#> 10 "HVST      "    77
+#>  1 "HRTM      "   126
+#>  2 "FDST      "    99
+#>  3 "PHIL      "    26
+#>  4 "PLAW      "    57
+#>  5 "BMIT      "    22
+#>  6 "GERM      "    12
+#>  7 "COMP      "   490
+#>  8 "BIOS      "   592
+#>  9 "JEMN      "     3
+#> 10 "PBIO      "    24
 ```
 
 ## Remember to Disconnect!
