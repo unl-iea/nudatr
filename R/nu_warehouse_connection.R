@@ -15,7 +15,7 @@ nu_warehouse_connection <- function(dsn_name = 'nulook') {
   # May require a driver specification on some systems. (The SQL Server driver for your system will be available in the ODBC panel)
   DBI::dbConnect(
     odbc::odbc(),
-    Driver   = keyring::key_get("mssql-driver"),
+    Driver   = 'SQL Server',
     Server   = "warehouse.nebraska.edu",
     Database = dsn_name,
     Trusted_Connection = 'True')
