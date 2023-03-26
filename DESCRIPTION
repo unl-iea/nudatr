@@ -20,7 +20,6 @@ Suggests:
 Config/testthat/edition: 3
 Imports: 
     DBI,
-    keyring,
     rlang,
     odbc,
     dplyr,
