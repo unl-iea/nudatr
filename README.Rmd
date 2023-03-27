@@ -27,11 +27,6 @@ You can install the released version of nudatr from [CRAN](https://CRAN.R-projec
 ``` r
 devtools::install_github(repo = 'unl-iea/nudatr', auth_token = '{your auth token here}')
 ```
-## Set up Credentials
-
-Before use, you must set up warehouse credentials using the keyring package.  The key_set_id and key_set_secret functions are provided to help with this process.  The provided functions add tokens named **nu_warehouse_id** (username) and **nu_warehouse_secret** (password) to your operating system's credential store.  Note that you can provide your own connection objects via DBI if you prefer not to store credentials in this manner.
-
-
 ## Get a Generic Query Object
 
 You can use **nudatr** to create a connection to the NU Data Warehouse and create a query object for a given table or view:
@@ -56,19 +51,6 @@ qry %>%
          career_id == 'U',
          admin_campus == 'UNL') %>%
   select(college_name, major_1, first_time_freshman_flag) %>%
-  head(10)
-```
-
-## Get Data from a Specific Table
-
-You can also pull data from a specific table.
-
-```{r}
-amis_base_enrollment_query(db) %>%
-  filter(term == '20211',
-         career_id == 'U',
-         admin_campus == 'UNL') %>%
-  count(major_1) %>%
   head(10)
 ```
 
