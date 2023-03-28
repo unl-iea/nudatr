@@ -22,54 +22,82 @@ You can install the released version of nudatr from
 devtools::install_github(repo = 'unl-iea/nudatr', auth_token = '{your auth token here}')
 ```
 
-## Get a Generic Query Object
-
-You can use **nudatr** to create a connection to the NU Data Warehouse
-and create a query object for a given table or view:
+## Open a Connection to a Warehouse Database
 
 ``` r
 library(magrittr)
 library(dplyr, warn.conflicts = FALSE)
 library(nudatr)
 
-# create connection
-db <- nu_warehouse_connection('nulook')
+# create connection to a warehouse database
+nulook <- nu_warehouse_connection('nulook')
+```
 
+Alternatively, you could connect to the iPSSA database using
+`ipssa <- ipssa_connection()`. Note that it does not require a data
+source name parameter.
+
+## Get a Generic Query Object
+
+The function *nu_table_query* returns a basic SELECT query for a given
+table:
+
+``` r
 # create query for a specific table
-qry <- nu_table_query(db, 'amis_base_enrollment')
+qry <- nu_table_query(nulook, 'amis_base_enrollment')
 
 # inspect the query
 qry %>% show_query()
 #> <SQL>
 #> SELECT *
 #> FROM "dbo"."amis_base_enrollment"
+```
 
+## Add Selection Criteria
+
+You can use any *dbplyr* verbs to narrow your query via filtering and
+selection:
+
+``` r
 # add filtering and selection and pull ten rows
-qry %>%
+qry <- qry %>%
   filter(term == '20191',
          career_id == 'U',
          admin_campus == 'UNL') %>%
   select(college_name, major_1, first_time_freshman_flag) %>%
-  head(10)
-#> # Source:   SQL [10 x 3]
-#> # Database: Microsoft SQL Server 14.00.3460[guest@ITS-DW1/nulook]
+  distinct() %>%
+  show_query()
+#> <SQL>
+#> SELECT DISTINCT "college_name", "major_1", "first_time_freshman_flag"
+#> FROM "dbo"."amis_base_enrollment"
+#> WHERE ("term" = '20191') AND ("career_id" = 'U') AND ("admin_campus" = 'UNL')
+```
+
+## Render a Data Frame
+
+``` r
+# render a data frame
+qry %>%
+  collect()
+#> # A tibble: 318 × 3
 #>    college_name                                   major_1 first_time_freshman_…¹
 #>    <chr>                                          <chr>   <chr>                 
-#>  1 "College of Architecture                     … "LAND … N                     
-#>  2 "College of Business                         … "BSAD … Y                     
-#>  3 "College of Engineering                      … "MECH … N                     
-#>  4 "College of Agri Sci and Natl Resources      … "ABUS … N                     
-#>  5 "College of Business                         … "MRKT … N                     
-#>  6 "College of Journalism & Mass Comm           … "ADPR … N                     
-#>  7 "College of Engineering                      … "CENG … N                     
-#>  8 "College of Agri Sci and Natl Resources      … "PBIO … N                     
-#>  9 "College of Business                         … "ACTS … N                     
-#> 10 "College of Agri Sci and Natl Resources      … "BIOC … N                     
+#>  1 "College of Fine and Performing Arts         … "TPER … N                     
+#>  2 "College of Architecture                     … "IDES … N                     
+#>  3 "College of Agri Sci and Natl Resources      … "WATR … N                     
+#>  4 "College of Agri Sci and Natl Resources      … "PFST … N                     
+#>  5 "College of Engineering                      … "MENG … N                     
+#>  6 "College of Arts and Sciences                … "ABIOC… Y                     
+#>  7 "College of Arts and Sciences                … "AECON… Y                     
+#>  8 "College of Agri Sci and Natl Resources      … "GRLS … N                     
+#>  9 "College of Agri Sci and Natl Resources      … "TLMT … N                     
+#> 10 "College of Education and Human Sciences     … "EMATH… Y                     
+#> # ℹ 308 more rows
 #> # ℹ abbreviated name: ¹​first_time_freshman_flag
 ```
 
 ## Remember to Disconnect!
 
 ``` r
-close_nu_connection(db)
+close_nu_connection(nulook)
 ```

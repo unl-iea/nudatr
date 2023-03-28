@@ -27,35 +27,57 @@ You can install the released version of nudatr from [CRAN](https://CRAN.R-projec
 ``` r
 devtools::install_github(repo = 'unl-iea/nudatr', auth_token = '{your auth token here}')
 ```
-## Get a Generic Query Object
 
-You can use **nudatr** to create a connection to the NU Data Warehouse and create a query object for a given table or view:
+## Open a Connection to a Warehouse Database
 
-```{r example}
+```{r}
 library(magrittr)
 library(dplyr, warn.conflicts = FALSE)
 library(nudatr)
 
-# create connection
-db <- nu_warehouse_connection('nulook')
+# create connection to a warehouse database
+nulook <- nu_warehouse_connection('nulook')
+```
 
+Alternatively, you could connect to the iPSSA database using ```ipssa <- ipssa_connection()```.  Note that it does not require a data source name parameter.
+
+## Get a Generic Query Object
+
+The function *nu_table_query* returns a basic SELECT query for a given table:
+
+```{r example}
 # create query for a specific table
-qry <- nu_table_query(db, 'amis_base_enrollment')
+qry <- nu_table_query(nulook, 'amis_base_enrollment')
 
 # inspect the query
 qry %>% show_query()
+```
 
+## Add Selection Criteria
+
+You can use any *dbplyr* verbs to narrow your query via filtering and selection:
+
+```{r}
 # add filtering and selection and pull ten rows
-qry %>%
+qry <- qry %>%
   filter(term == '20191',
          career_id == 'U',
          admin_campus == 'UNL') %>%
   select(college_name, major_1, first_time_freshman_flag) %>%
-  head(10)
+  distinct() %>%
+  show_query()
+```
+
+## Render a Data Frame
+
+```{r}
+# render a data frame
+qry %>%
+  collect()
 ```
 
 ## Remember to Disconnect!
 
 ```{r}
-close_nu_connection(db)
+close_nu_connection(nulook)
 ```
