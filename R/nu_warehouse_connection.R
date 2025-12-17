@@ -18,5 +18,6 @@ nu_warehouse_connection <- function(dsn_name = 'nulook') {
     Driver   = 'SQL Server',
     Server   = "warehouse.nebraska.edu",
     Database = dsn_name,
-    Trusted_Connection = 'True')
+    Authentication = "ActiveDirectoryIntegrated",
+    TrustServerCertificate = "yes")
 }
