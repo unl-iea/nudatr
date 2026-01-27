@@ -10,14 +10,15 @@
 #'
 #' @examples
 #' nu_warehouse_connection("nulook")
-ipssa_connection <- function(dsn_name = 'iPSSA') {
+ipssa_connection <- function(dsn_name = "iPSSA") {
   # open a connection to the warehouse as dsn name.
   # May require a driver specification on some systems. (The SQL Server driver for your system will be available in the ODBC panel)
   DBI::dbConnect(
     odbc::odbc(),
-    Driver   = 'SQL Server',
-    Server   = "analytics-db.unl.edu",
+    Driver = "SQL Server",
+    Server = "analytics-db.unl.edu",
     Database = dsn_name,
-    Trusted_Connection = 'True')
-
+    Authentication = "ActiveDirectoryIntegrated",
+    TrustServerCertificate = "yes"
+  )
 }
