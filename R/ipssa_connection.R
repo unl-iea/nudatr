@@ -16,7 +16,8 @@ ipssa_connection <- function(dsn_name = "ipssa") {
   DBI::dbConnect(
     odbc::odbc(),
     Driver = "SQL Server",
-    Server = "analytics-db.unl.edu",
+    # Server = "analytics-db.unl.edu",
+    Server = "analyticsdb-unl.nead.nebraska.edu",
     Database = dsn_name,
     Authentication = "ActiveDirectoryIntegrated",
     TrustServerCertificate = "yes"
