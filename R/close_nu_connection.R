@@ -1,13 +1,20 @@
 #' Close NU Data Warehouse Connection
 #'
-#' Close an open connection to NU Data Warehouse
+#' Safely close an open connection to the NU data warehouse. No-ops when the
+#' connection is already closed or is not a DBI connection, so it can sit at the
+#' end of a connection pipeline without erroring.
 #'
-#' @param connection DBI::connection
+#' @param connection a [DBI::DBIConnection] object, as returned by
+#'   [ipssa_connection()] or [nu_warehouse_connection()].
 #'
-#' @return boolean
+#' @return the disconnected [DBI::DBIConnection], returned invisibly.
+#'
 #' @export
 #'
 close_nu_connection <- function(connection) {
-  # close an open connection
-  DBI::dbDisconnect(connection)
+  # No-op unless we actually hold a live DBI connection.
+  if (!inherits(connection, "DBIConnection") || !DBI::is.connected(connection)) {
+    return(invisible(connection))
+  }
+  invisible(DBI::dbDisconnect(connection))
 }
