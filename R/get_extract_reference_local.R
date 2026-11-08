@@ -12,7 +12,6 @@
 #'   `.parquet` extension).
 #' @param data_dir Character. Directory the extract lives in, relative to the
 #'   working directory. Defaults to `"data"`.
-#' @param subdir Character or `NULL`. Optional subfolder inside `data_dir`.
 #' @param as_data_frame Logical. If `TRUE` (default), the read returns a plain
 #'   data.frame; if `FALSE` it returns an Arrow Table.
 #'
@@ -25,7 +24,6 @@
 #' @export
 get_extract_reference_local <- function(file_name,
                                        data_dir = "data",
-                                       subdir = NULL,
                                        as_data_frame = FALSE) {
   if (missing(file_name) || is.null(file_name) ||
       length(file_name) == 0 || is.na(file_name) || !nzchar(file_name)) {
@@ -41,7 +39,7 @@ get_extract_reference_local <- function(file_name,
 Install it with install.packages('arrow') and retry.", call. = FALSE)
   }
 
-  parts <- c(data_dir, if (!is.null(subdir)) subdir, paste0(file_name, ".parquet"))
+  parts <- c(data_dir, paste0(file_name, ".parquet"))
   path <- file.path(parts)
   if (!file.exists(path)) {
     stop(sprintf("No parquet extract found at %s (looked for %s.parquet).",

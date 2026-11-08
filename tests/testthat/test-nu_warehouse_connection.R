@@ -1,7 +1,11 @@
 test_that("nu_warehouse_connection('nulook') returns a live connection", {
   skip_live()
 
-  con <- nu_warehouse_connection("nulook")
+  # nu_warehouse_connection takes an argument, so wrap it in a zero-arg closure.
+  con <- with_live_connection(
+    function() nu_warehouse_connection("nulook"),
+    "nu_warehouse_connection"
+  )
   expect_s3_class(con, "DBIConnection")
   expect_true(DBI::is.connected(con))
 

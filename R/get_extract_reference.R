@@ -1,6 +1,6 @@
 #' Read a shared Parquet extract by name
 #'
-#' Looks up a named extract in the shared Extracts folder (e.g.
+#' Looks up a named extract in the shared \code{Extracts} folder (e.g.
 #' "IPSSA_Extracts") and reads it with \code{arrow::read_parquet}. The name is
 #' given without the \code{.parquet} extension. By default the result is an
 #' Arrow Table (lazy, not materialised); set \code{as_data_frame = TRUE} for a
@@ -13,7 +13,6 @@
 #' reader.
 #'
 #' @param file_name Extract name without the \code{.parquet} extension.
-#' @param subdir Optional subfolder under \code{Extracts} (e.g. "amis").
 #' @param as_data_frame If \code{TRUE}, return a \code{data.frame}; otherwise an
 #'   Arrow Table (the default, matching the historical behaviour of this
 #'   accessor).
@@ -25,7 +24,7 @@
 #'
 #' @importFrom base file.path sprintf
 #' @export
-get_extract_reference <- function(file_name, subdir = NULL, as_data_frame = FALSE) {
+get_extract_reference <- function(file_name, as_data_frame = FALSE) {
   if (missing(file_name) || is.null(file_name) || is.na(file_name) || nchar(file_name) == 0L) {
     stop("`file_name` must be a non-empty character string.", call. = FALSE)
   }
@@ -40,7 +39,7 @@ get_extract_reference <- function(file_name, subdir = NULL, as_data_frame = FALS
     )
   }
 
-  path <- file.path(get_extract_path(subdir), paste0(file_name, ".parquet"))
+  path <- file.path(get_extract_path(), paste0(file_name, ".parquet"))
 
   if (!file.exists(path)) {
     stop(

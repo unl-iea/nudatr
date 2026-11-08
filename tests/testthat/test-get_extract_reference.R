@@ -53,9 +53,4 @@ test_that("get_extract_reference() reads a present extract as an Arrow Table", {
 
   # as_data_frame = TRUE: a plain data.frame.
   expect_s3_class(get_extract_reference("demo", as_data_frame = TRUE), "data.frame")
-
-  # subdir passthrough.
-  dir.create(file.path(root, "Extracts", "amis"))
-  arrow::write_parquet(df, file.path(root, "Extracts", "amis", "demo.parquet"))
-  expect_equal(as.data.frame(get_extract_reference("demo", subdir = "amis")), df)
 })

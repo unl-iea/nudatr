@@ -42,10 +42,4 @@ test_that("get_extract_reference_local() reads a present local extract", {
   # as_data_frame = TRUE: a plain data.frame.
   expect_s3_class(get_extract_reference_local("demo", data_dir = root, as_data_frame = TRUE),
                   "data.frame")
-
-  # subdir passthrough.
-  dir.create(file.path(root, "amis"))
-  arrow::write_parquet(df, file.path(root, "amis", "demo.parquet"))
-  expect_equal(as.data.frame(get_extract_reference_local("demo", data_dir = root, subdir = "amis")),
-               df)
 })
