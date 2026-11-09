@@ -33,7 +33,7 @@ test_that("get_extract_reference() stops clearly when the extract is absent", {
 
 # --- Happy path (needs arrow; skipped unless arrow is installed) ----------
 
-test_that("get_extract_reference() reads a present extract as an Arrow Table", {
+test_that("get_extract_reference() reads a present extract as a data table by default", {
   skip_if_not_installed("arrow")
 
   root <- tempfile("nudatr-od")
@@ -48,9 +48,21 @@ test_that("get_extract_reference() reads a present extract as an Arrow Table", {
   df <- data.frame(a = 1:3, b = c("x", "y", "z"), stringsAsFactors = FALSE)
   arrow::write_parquet(df, file.path(root, "Extracts", "demo.parquet"))
 
-  # Default: an Arrow Table that round-trips back to the source data frame.
+  # Default: a data.table that round-trips back to the source data frame.
+  expect_s3_class(get_extract_reference("demo"), "data.table")
   expect_equal(as.data.frame(get_extract_reference("demo")), df)
 
-  # as_data_frame = TRUE: a plain data.frame.
-  expect_s3_class(get_extract_reference("demo", as_data_frame = TRUE), "data.frame")
+  # as_data_table = FALSE: a lazy Arrow Table.
+  expect_s3_class(get_extract_reference("demo", as_data_table = FALSE), "arrow_table")
+})
+
+test_that("get_extract_reference() reads from a local data directory via data_dir", {
+  skip_if_not_installed("arrow")
+
+  root <- tempfile("nudatr-local")
+  dir.create(root)
+  df <- data.frame(a = 1:3, b = c("x", "y", "z"), stringsAsFactors = FALSE)
+  arrow::write_parquet(df, file.path(root, "demo.parquet"))
+
+  expect_equal(as.data.frame(get_extract_reference("demo", data_dir = root)), df)
 })
