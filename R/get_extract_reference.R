@@ -41,17 +41,19 @@
 get_extract_reference <- function(file_name, data_dir = NULL, as_data_table = TRUE) {
   # 1. Validate the name up front: a clear error beats a cryptic one downstream.
   if (missing(file_name) || is.null(file_name) ||
-      length(file_name) != 1L || is.na(file_name) || !nzchar(file_name)) {
+    length(file_name) != 1L || is.na(file_name) || !nzchar(file_name)) {
     stop("`file_name` must be a single non-empty character string (the extract name without the .parquet extension).",
-         call. = FALSE)
+      call. = FALSE
+    )
   }
 
   # 2. arrow is a Suggests dependency: the connection functions do not need it,
   #    so fail clearly here rather than making the whole package un-loadable.
   if (!requireNamespace("arrow", quietly = TRUE)) {
     stop("`arrow` is required to read parquet extracts but is not installed.\n",
-         "Install it with install.packages('arrow') and retry.",
-         call. = FALSE)
+      "Install it with install.packages('arrow') and retry.",
+      call. = FALSE
+    )
   }
 
   # 3. Build the path once, with file.path(): NULL data_dir => the shared
@@ -67,16 +69,20 @@ get_extract_reference <- function(file_name, data_dir = NULL, as_data_table = TR
     } else {
       sprintf("the local data directory '%s'", data_dir)
     }
-    stop(sprintf("Extract '%s' was not found in %s at:\n  %s\n",
-                 file_name, where, file_path),
-         "Ensure the extract exists and OneDrive has finished syncing; set ",
-         "NEXTRACTS_ONEDRIVE to point at a different OneDrive root if needed.",
-         call. = FALSE)
+    stop(
+      sprintf(
+        "Extract '%s' was not found in %s at:\n  %s\n",
+        file_name, where, file_path
+      ),
+      "Ensure the extract exists and OneDrive has finished syncing; set ",
+      "NEXTRACTS_ONEDRIVE to point at a different OneDrive root if needed.",
+      call. = FALSE
+    )
   }
 
   # 5. Read. as_data_table = TRUE gives the data.table the pipelines merge on;
   #    FALSE gives a lazy Arrow Table for large extracts.
-  table <- arrow::read_parquet(file_path)
+  table <- arrow::open_dataset(file_path)
   if (as_data_table) {
     as.data.table(table)
   } else {
