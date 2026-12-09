@@ -15,12 +15,14 @@ several examples of typical usage.
 
 ## Installation
 
-You can install the released version of nudatr from
-[CRAN](https://CRAN.R-project.org) with:
+Install the current development version from GitHub with:
 
 ``` r
-devtools::install_github(repo = 'unl-iea/nudatr', auth_token = '{your auth token here}')
+devtools::install_github("unl-iea/nudatr")
 ```
+
+For a private repository, configure GitHub authentication outside the project
+(for example, with the `GITHUB_PAT` environment variable) before installing.
 
 ## Open a Connection to a Warehouse Database
 
